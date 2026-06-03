@@ -81,6 +81,104 @@ async function handleRoute(request, { params }) {
       return handleCORS(NextResponse.json(cleanedStatusChecks))
     }
 
+    // Restaurant Reservation - POST /api/contact/restaurant
+    if (route === '/contact/restaurant' && method === 'POST') {
+      const body = await request.json()
+      const reservation = {
+        id: uuidv4(),
+        ...body,
+        type: 'restaurant',
+        createdAt: new Date(),
+        status: 'pending'
+      }
+      await db.collection('restaurant_reservations').insertOne(reservation)
+      return handleCORS(NextResponse.json({
+        success: true,
+        message: 'Restaurant reservation received',
+        id: reservation.id
+      }))
+    }
+
+    // Hotel Inquiry - POST /api/contact/hotel
+    if (route === '/contact/hotel' && method === 'POST') {
+      const body = await request.json()
+      const inquiry = {
+        id: uuidv4(),
+        ...body,
+        type: 'hotel',
+        createdAt: new Date(),
+        status: 'pending'
+      }
+      await db.collection('hotel_inquiries').insertOne(inquiry)
+      return handleCORS(NextResponse.json({
+        success: true,
+        message: 'Hotel inquiry received',
+        id: inquiry.id
+      }))
+    }
+
+    // Event Inquiry - POST /api/contact/event
+    if (route === '/contact/event' && method === 'POST') {
+      const body = await request.json()
+      const inquiry = {
+        id: uuidv4(),
+        ...body,
+        type: 'event',
+        createdAt: new Date(),
+        status: 'pending'
+      }
+      await db.collection('event_inquiries').insertOne(inquiry)
+      return handleCORS(NextResponse.json({
+        success: true,
+        message: 'Event inquiry received',
+        id: inquiry.id
+      }))
+    }
+
+    // Meeting Inquiry - POST /api/contact/meeting
+    if (route === '/contact/meeting' && method === 'POST') {
+      const body = await request.json()
+      const inquiry = {
+        id: uuidv4(),
+        ...body,
+        type: 'meeting',
+        createdAt: new Date(),
+        status: 'pending'
+      }
+      await db.collection('meeting_inquiries').insertOne(inquiry)
+      return handleCORS(NextResponse.json({
+        success: true,
+        message: 'Meeting inquiry received',
+        id: inquiry.id
+      }))
+    }
+
+    // Newsletter Subscription - POST /api/newsletter
+    if (route === '/newsletter' && method === 'POST') {
+      const body = await request.json()
+      const existingSubscriber = await db.collection('newsletter_subscribers').findOne({ email: body.email })
+      
+      if (existingSubscriber) {
+        return handleCORS(NextResponse.json({
+          success: false,
+          message: 'Email already subscribed'
+        }, { status: 400 }))
+      }
+      
+      const subscriber = {
+        id: uuidv4(),
+        ...body,
+        subscribedAt: new Date(),
+        active: true
+      }
+      await db.collection('newsletter_subscribers').insertOne(subscriber)
+      return handleCORS(NextResponse.json({
+        success: true,
+        message: 'Newsletter subscription successful',
+        id: subscriber.id
+      }))
+    }
+
     // Route not found
     return handleCORS(NextResponse.json(
       { error: `Route ${route} not found` }, 
