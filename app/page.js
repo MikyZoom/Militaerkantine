@@ -21,7 +21,7 @@ const HomePage = () => {
         <div className="absolute inset-0 z-0">
           <Image
             src="https://images.unsplash.com/photo-1651842462716-9829733957b6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBob3RlbCUyMHJlc3RhdXJhbnR8ZW58MHx8fHwxNzgwNDc4NjQ1fDA&ixlib=rb-4.1.0&q=85"
-            alt="Militärkantine"
+            alt={t('hero.imageAlt')}
             fill
             className="object-cover"
             priority
@@ -71,10 +71,10 @@ const HomePage = () => {
                 {t('sections.introduction.title')}
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                {t('sections.introduction.description')}
+                {t('sections.introduction.desc1')}
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Our commitment to regional products, seasonal cuisine, and sustainable practices makes us more than just a restaurant—we are part of the community.
+                {t('sections.introduction.desc2')}
               </p>
             </motion.div>
             <motion.div
@@ -86,7 +86,7 @@ const HomePage = () => {
             >
               <Image
                 src="https://images.unsplash.com/photo-1553787434-45e1d245bfbb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxvcmdhbmljJTIwaW5ncmVkaWVudHN8ZW58MHx8fHwxNzgwNDc4NjU4fDA&ixlib=rb-4.1.0&q=85"
-                alt="Organic ingredients"
+                alt={t('sections.introduction.imageAlt')}
                 fill
                 className="object-cover"
               />
@@ -114,24 +114,24 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                title: 'Breakfast',
+                title: t('sections.food.breakfast'),
                 image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxmaW5lJTIwZGluaW5nfGVufDB8fHx8MTc4MDQ3ODY0NXww&ixlib=rb-4.1.0&q=85',
-                desc: 'Start your day with our selection of organic breakfast options'
+                desc: t('sections.food.breakfastDesc')
               },
               {
-                title: 'Weekend Brunch',
+                title: t('sections.food.brunch'),
                 image: 'https://images.unsplash.com/photo-1663530761401-15eefb544889?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxmaW5lJTIwZGluaW5nfGVufDB8fHx8MTc4MDQ3ODY0NXww&ixlib=rb-4.1.0&q=85',
-                desc: 'Enjoy our abundant weekend brunch buffet'
+                desc: t('sections.food.brunchDesc')
               },
               {
-                title: 'Lunch',
+                title: t('sections.food.lunch'),
                 image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxmaW5lJTIwZGluaW5nfGVufDB8fHx8MTc4MDQ3ODY0NXww&ixlib=rb-4.1.0&q=85',
-                desc: 'Fresh, seasonal dishes for lunch'
+                desc: t('sections.food.lunchDesc')
               },
               {
-                title: 'Dinner',
+                title: t('sections.food.dinner'),
                 image: 'https://images.unsplash.com/photo-1663530761401-15eefb544889?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxmaW5lJTIwZGluaW5nfGVufDB8fHx8MTc4MDQ3ODY0NXww&ixlib=rb-4.1.0&q=85',
-                desc: 'Fine dining featuring regional specialties'
+                desc: t('sections.food.dinnerDesc')
               }
             ].map((item, idx) => (
               <motion.div
@@ -174,7 +174,7 @@ const HomePage = () => {
             >
               <Image
                 src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBob3RlbCUyMHJvb218ZW58MHx8fHwxNzgwNDc4NjUyfDA&ixlib=rb-4.1.0&q=85"
-                alt="Boutique hotel room"
+                alt={t('sections.sleeping.imageAlt')}
                 fill
                 className="object-cover"
               />
@@ -192,7 +192,7 @@ const HomePage = () => {
                 {t('sections.sleeping.subtitle')}
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Our carefully designed rooms offer a perfect blend of comfort and style. Each room tells its own story while providing modern amenities with traditional charm.
+                {t('sections.sleeping.desc')}
               </p>
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-foreground">
                 {t('sections.sleeping.viewRooms')} <ArrowRight className="ml-2 h-5 w-5" />
@@ -228,15 +228,15 @@ const HomePage = () => {
                 <div className="relative h-80">
                   <Image
                     src="https://images.unsplash.com/photo-1623625434531-d130448273c1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwxfHxnYXJkZW4lMjB0ZXJyYWNlfGVufDB8fHx8MTc4MDQ3ODY1Mnww&ixlib=rb-4.1.0&q=85"
-                    alt="Events"
+                    alt={t('sections.culture.eventsTitle')}
                     fill
                     className="object-cover"
                   />
                 </div>
                 <div className="p-8">
-                  <h3 className="text-3xl font-serif font-bold mb-4">Events</h3>
+                  <h3 className="text-3xl font-serif font-bold mb-4">{t('sections.culture.eventsTitle')}</h3>
                   <p className="text-muted-foreground mb-6">
-                    Experience our curated cultural events, from garden concerts to art exhibitions, bringing the community together.
+                    {t('sections.culture.eventsDesc')}
                   </p>
                   <Button variant="outline" className="w-full">
                     {t('sections.culture.explore')}
@@ -254,15 +254,15 @@ const HomePage = () => {
                 <div className="relative h-80">
                   <Image
                     src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBob3RlbCUyMHJvb218ZW58MHx8fHwxNzgwNDc4NjUyfDA&ixlib=rb-4.1.0&q=85"
-                    alt="Art"
+                    alt={t('sections.culture.artTitle')}
                     fill
                     className="object-cover"
                   />
                 </div>
                 <div className="p-8">
-                  <h3 className="text-3xl font-serif font-bold mb-4">Art</h3>
+                  <h3 className="text-3xl font-serif font-bold mb-4">{t('sections.culture.artTitle')}</h3>
                   <p className="text-muted-foreground mb-6">
-                    Our rotating art exhibitions showcase local and international artists, making culture accessible to all.
+                    {t('sections.culture.artDesc')}
                   </p>
                   <Button variant="outline" className="w-full">
                     {t('sections.culture.explore')}
@@ -289,7 +289,7 @@ const HomePage = () => {
                 {t('sections.celebrate.title')}
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                From intimate gatherings to grand celebrations, our unique event spaces provide the perfect backdrop for unforgettable moments.
+                {t('sections.celebrate.desc')}
               </p>
               <Button className="bg-primary hover:bg-primary/90 text-foreground">
                 {t('sections.celebrate.viewSpaces')}
@@ -307,7 +307,7 @@ const HomePage = () => {
                 {t('sections.meeting.title')}
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Our fully equipped meeting rooms provide the ideal environment for productive business meetings, conferences, and corporate events.
+                {t('sections.meeting.desc')}
               </p>
               <Button className="bg-primary hover:bg-primary/90 text-foreground">
                 {t('sections.meeting.viewPackages')}
@@ -335,9 +335,9 @@ const HomePage = () => {
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Leaf, title: 'Sustainable Practices', desc: 'Committed to environmental responsibility' },
-              { icon: Users, title: 'Regional Suppliers', desc: 'Supporting local producers and farmers' },
-              { icon: Award, title: 'Certified Organic', desc: 'Maintaining highest quality standards' }
+              { icon: Leaf, title: t('sections.philosophy.sustainable'), desc: t('sections.philosophy.sustainableDesc') },
+              { icon: Users, title: t('sections.philosophy.regional'), desc: t('sections.philosophy.regionalDesc') },
+              { icon: Award, title: t('sections.philosophy.certified'), desc: t('sections.philosophy.certifiedDesc') }
             ].map((item, idx) => (
               <motion.div
                 key={item.title}
@@ -379,16 +379,16 @@ const HomePage = () => {
               {t('sections.contact.title')}
             </motion.h2>
             <p className="text-xl text-muted-foreground mb-8">
-              Militärkantine St.Gallen AG<br />
-              Kreuzbleicheweg 2<br />
-              9000 St.Gallen, Switzerland
+              {t('brand.name')}<br />
+              {t('sections.contact.line1')}<br />
+              {t('sections.contact.line2')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-foreground">
-                Get in Touch
+                {t('sections.contact.getInTouch')}
               </Button>
               <Button size="lg" variant="outline">
-                View Map
+                {t('sections.contact.viewMap')}
               </Button>
             </div>
           </div>
@@ -400,39 +400,39 @@ const HomePage = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h3 className="text-2xl font-serif font-bold mb-4 text-primary">Militärkantine</h3>
+              <h3 className="text-2xl font-serif font-bold mb-4 text-primary">{t('brand.name')}</h3>
               <p className="text-sm opacity-80">
-                Premier Swiss hospitality in St.Gallen since generations.
+                {t('footer.tagline')}
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-3">Quick Links</h4>
+              <h4 className="font-semibold mb-3">{t('footer.quickLinks')}</h4>
               <ul className="space-y-2 text-sm opacity-80">
-                <li><a href="#" className="hover:text-primary transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Vouchers</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Jobs</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Contact</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.aboutUs')}</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.vouchers')}</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.jobs')}</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.contact')}</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-3">Legal</h4>
+              <h4 className="font-semibold mb-3">{t('footer.legal')}</h4>
               <ul className="space-y-2 text-sm opacity-80">
-                <li><a href="#" className="hover:text-primary transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Terms & Conditions</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Imprint</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.privacy')}</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.terms')}</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">{t('footer.imprint')}</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-3">Contact</h4>
+              <h4 className="font-semibold mb-3">{t('footer.contactTitle')}</h4>
               <ul className="space-y-2 text-sm opacity-80">
                 <li>+41 71 123 45 67</li>
                 <li>info@militaerkantine.ch</li>
-                <li>Kreuzbleicheweg 2<br />9000 St.Gallen</li>
+                <li>{t('sections.contact.line1')}<br />{t('sections.contact.line2')}</li>
               </ul>
             </div>
           </div>
           <div className="border-t border-background/20 pt-8 text-center text-sm opacity-80">
-            © 2025 Militärkantine St.Gallen AG. All rights reserved.
+            {t('footer.copyright')}
           </div>
         </div>
       </footer>

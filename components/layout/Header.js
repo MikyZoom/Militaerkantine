@@ -89,7 +89,7 @@ export const Header = () => {
             <h1 className={`text-2xl md:text-3xl font-bold font-serif transition-colors ${
               isScrolled ? 'text-foreground' : 'text-white'
             }`}>
-              Militärkantine
+              {t('brand.name')}
             </h1>
           </Link>
 
