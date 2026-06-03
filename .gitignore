@@ -81,3 +81,16 @@ memory/test_credentials.md
 android-sdk/node_modules/@next/swc-linux-arm64-gnu/next-swc.linux-arm64-gnu.node
 node_modules/@next/swc-linux-arm64-musl/next-swc.linux-arm64-musl.node
 node_modules/@next/swc-linux-arm64-gnu/next-swc.linux-arm64-gnu.node
+
+# Environment variables - DO NOT COMMIT
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+*.env
+
+# Lock files (optional - can be committed but often causes conflicts)
+# Uncomment if you want to ignore:
+# yarn.lock
+# package-lock.json
